@@ -5,6 +5,7 @@
 #include <dxgi.h>
 #include <d3dcompiler.h>
 #include <DirectXMath.h>
+#include <string>
 
 #include "Camera.h"
 
@@ -34,8 +35,18 @@ private:
     // Renders one frame.
     void RenderFrame();
 
-    // Renders the full scene using multiple cube transforms and textures.
+    // Renders the full scene.
     void RenderScene();
+
+    // Helper function for drawing simple cube-based scene objects.
+    // This keeps RenderScene cleaner and avoids repeating scale/rotation/translation code.
+    void RenderSceneObject(
+        const XMFLOAT3& scale,
+        const XMFLOAT3& position,
+        const XMFLOAT3& rotationRadians,
+        ID3D11ShaderResourceView* textureView,
+        bool isCrystalObject
+    );
 
     // Renders the cube mesh using a supplied world matrix and texture.
     // isCrystalObject tells the shader whether the pulse effect should apply.
@@ -54,6 +65,9 @@ private:
 
     // Packs RGBA colour channels into the format used by the texture.
     unsigned int MakeTextureColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+
+    // Updates the window title so the current interaction states are visible.
+    void UpdateWindowTitle();
 
     static LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
@@ -146,4 +160,11 @@ private:
     float m_effectTime;
     bool m_pulseEffectEnabled;
     bool m_spaceWasDown;
+
+    // Interaction states.
+    bool m_rotationEnabled;
+    bool m_rWasDown;
+
+    bool m_strongLightingEnabled;
+    bool m_lWasDown;
 };

@@ -21,9 +21,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="main.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="DXApp.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -43,7 +40,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="ColourShader.hlsl">
+    <FxCompile Include="Shaders\ColourShader.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
   </ItemGroup>

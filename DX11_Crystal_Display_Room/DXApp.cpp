@@ -54,6 +54,14 @@ DXApp::DXApp()
 
     // Used so Space toggles once per press instead of every frame it is held.
     m_spaceWasDown = false;
+
+    // Rotation starts enabled so the central crystal is animated by default.
+    m_rotationEnabled = true;
+    m_rWasDown = false;
+
+    // Strong lighting starts disabled so L visibly changes the scene.
+    m_strongLightingEnabled = false;
+    m_lWasDown = false;
 }
 
 // Destructor.
@@ -84,8 +92,8 @@ bool DXApp::Initialise(HINSTANCE hInstance, int nCmdShow)
         return false;
     }
 
-    // Shows that the effect begins enabled.
-    SetWindowText(m_hwnd, L"DirectX 11 Crystal Display Room - Pulse ON");
+    // Shows the initial interaction states in the title bar.
+    UpdateWindowTitle();
 
     return true;
 }
@@ -118,7 +126,7 @@ bool DXApp::InitialiseWindow(HINSTANCE hInstance, int nCmdShow)
     m_hwnd = CreateWindowEx(
         0,
         L"DX11CrystalDisplayRoomWindowClass",
-        L"DirectX 11 Crystal Display Room - Pulse ON",
+        L"DirectX 11 Crystal Display Room",
         WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT,
         CW_USEDEFAULT,
@@ -624,7 +632,6 @@ bool DXApp::InitialiseScene()
     }
 
     // Create the effect constant buffer.
-    // This sends time and toggle state to the pixel shader.
     D3D11_BUFFER_DESC effectBufferDesc = {};
     effectBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
     effectBufferDesc.ByteWidth = sizeof(EffectBufferType);
@@ -757,33 +764,47 @@ void DXApp::RenderFrame()
     }
 
     // Space toggles the shader-driven crystal pulse effect.
-    // m_spaceWasDown prevents the toggle from flipping every frame while Space is held.
     bool spaceDown = (GetAsyncKeyState(VK_SPACE) & 0x8000) != 0;
 
     if (spaceDown && !m_spaceWasDown)
     {
-        // Toggle the shader-driven crystal pulse effect.
         m_pulseEffectEnabled = !m_pulseEffectEnabled;
-
-        // Give clear feedback in the window title so we know Space is working.
-        if (m_pulseEffectEnabled)
-        {
-            SetWindowText(m_hwnd, L"DirectX 11 Crystal Display Room - Pulse ON");
-        }
-        else
-        {
-            SetWindowText(m_hwnd, L"DirectX 11 Crystal Display Room - Pulse OFF");
-        }
+        UpdateWindowTitle();
     }
 
     m_spaceWasDown = spaceDown;
 
-    // Rotate the centre cube slightly each frame.
-    m_rotation += 0.01f;
+    // R toggles rotation for the centre crystal and rear display cube.
+    bool rDown = (GetAsyncKeyState('R') & 0x8000) != 0;
 
-    if (m_rotation > XM_2PI)
+    if (rDown && !m_rWasDown)
     {
-        m_rotation -= XM_2PI;
+        m_rotationEnabled = !m_rotationEnabled;
+        UpdateWindowTitle();
+    }
+
+    m_rWasDown = rDown;
+
+    // L toggles lighting intensity.
+    bool lDown = (GetAsyncKeyState('L') & 0x8000) != 0;
+
+    if (lDown && !m_lWasDown)
+    {
+        m_strongLightingEnabled = !m_strongLightingEnabled;
+        UpdateWindowTitle();
+    }
+
+    m_lWasDown = lDown;
+
+    // Rotate the centre cube only when rotation is enabled.
+    if (m_rotationEnabled)
+    {
+        m_rotation += 0.01f;
+
+        if (m_rotation > XM_2PI)
+        {
+            m_rotation -= XM_2PI;
+        }
     }
 
     // Increase the effect timer every frame.
@@ -879,69 +900,175 @@ bool DXApp::CreateProceduralTexture(
     return !FAILED(result);
 }
 
+// Updates the title bar to show which interactive features are enabled.
+void DXApp::UpdateWindowTitle()
+{
+    std::wstring title = L"DirectX 11 Crystal Display Room | ";
+
+    title += m_pulseEffectEnabled ? L"Pulse ON | " : L"Pulse OFF | ";
+    title += m_rotationEnabled ? L"Rotation ON | " : L"Rotation OFF | ";
+    title += m_strongLightingEnabled ? L"Lighting HIGH" : L"Lighting NORMAL";
+
+    SetWindowText(m_hwnd, title.c_str());
+}
+
+// Helper function for rendering a cube-based scene object.
+// It builds the world matrix from scale, rotation, and position values.
+void DXApp::RenderSceneObject(
+    const XMFLOAT3& scale,
+    const XMFLOAT3& position,
+    const XMFLOAT3& rotationRadians,
+    ID3D11ShaderResourceView* textureView,
+    bool isCrystalObject)
+{
+    XMMATRIX worldMatrix =
+        XMMatrixRotationRollPitchYaw(rotationRadians.x, rotationRadians.y, rotationRadians.z) *
+        XMMatrixScaling(scale.x, scale.y, scale.z) *
+        XMMatrixTranslation(position.x, position.y, position.z);
+
+    RenderCube(worldMatrix, textureView, isCrystalObject);
+}
+
 // Renders the full 3D scene.
+// The helper function keeps this scene description easier to read and edit.
 void DXApp::RenderScene()
 {
-    // Floor.
-    XMMATRIX floorWorld =
-        XMMatrixScaling(10.0f, 0.1f, 10.0f) *
-        XMMatrixTranslation(0.0f, -2.0f, 2.0f);
+    const XMFLOAT3 noRotation = XMFLOAT3(0.0f, 0.0f, 0.0f);
 
-    RenderCube(floorWorld, m_floorTexture, false);
+    // Room structure.
+    RenderSceneObject(
+        XMFLOAT3(10.0f, 0.1f, 10.0f),
+        XMFLOAT3(0.0f, -2.0f, 2.0f),
+        noRotation,
+        m_floorTexture,
+        false
+    );
 
-    // Back wall.
-    XMMATRIX backWallWorld =
-        XMMatrixScaling(10.0f, 4.0f, 0.1f) *
-        XMMatrixTranslation(0.0f, 0.0f, 7.0f);
+    RenderSceneObject(
+        XMFLOAT3(10.0f, 4.0f, 0.1f),
+        XMFLOAT3(0.0f, 0.0f, 7.0f),
+        noRotation,
+        m_wallTexture,
+        false
+    );
 
-    RenderCube(backWallWorld, m_wallTexture, false);
+    RenderSceneObject(
+        XMFLOAT3(0.1f, 4.0f, 10.0f),
+        XMFLOAT3(-5.0f, 0.0f, 2.0f),
+        noRotation,
+        m_wallTexture,
+        false
+    );
 
-    // Left wall.
-    XMMATRIX leftWallWorld =
-        XMMatrixScaling(0.1f, 4.0f, 10.0f) *
-        XMMatrixTranslation(-5.0f, 0.0f, 2.0f);
+    RenderSceneObject(
+        XMFLOAT3(0.1f, 4.0f, 10.0f),
+        XMFLOAT3(5.0f, 0.0f, 2.0f),
+        noRotation,
+        m_wallTexture,
+        false
+    );
 
-    RenderCube(leftWallWorld, m_wallTexture, false);
+    // Central raised base.
+    RenderSceneObject(
+        XMFLOAT3(1.45f, 0.25f, 1.45f),
+        XMFLOAT3(0.0f, -1.65f, 2.0f),
+        noRotation,
+        m_floorTexture,
+        false
+    );
 
-    // Right wall.
-    XMMATRIX rightWallWorld =
-        XMMatrixScaling(0.1f, 4.0f, 10.0f) *
-        XMMatrixTranslation(5.0f, 0.0f, 2.0f);
+    // Main rotating crystal.
+    RenderSceneObject(
+        XMFLOAT3(1.0f, 1.0f, 1.0f),
+        XMFLOAT3(0.0f, 0.0f, 2.0f),
+        XMFLOAT3(m_rotation * 0.5f, m_rotation, 0.0f),
+        m_crystalTexture,
+        true
+    );
 
-    RenderCube(rightWallWorld, m_wallTexture, false);
+    // Left display plinth and crystal.
+    RenderSceneObject(
+        XMFLOAT3(0.95f, 0.45f, 0.95f),
+        XMFLOAT3(-2.5f, -1.65f, 3.0f),
+        noRotation,
+        m_floorTexture,
+        false
+    );
 
-    // Rotating centre cube.
-    XMMATRIX centreCubeWorld =
-        XMMatrixRotationY(m_rotation) *
-        XMMatrixRotationX(m_rotation * 0.5f) *
-        XMMatrixScaling(1.0f, 1.0f, 1.0f) *
-        XMMatrixTranslation(0.0f, 0.0f, 2.0f);
+    RenderSceneObject(
+        XMFLOAT3(0.75f, 0.75f, 0.75f),
+        XMFLOAT3(-2.5f, -0.75f, 3.0f),
+        XMFLOAT3(0.0f, -0.4f, 0.0f),
+        m_crystalTexture,
+        true
+    );
 
-    RenderCube(centreCubeWorld, m_crystalTexture, true);
+    // Right display plinth and crystal.
+    RenderSceneObject(
+        XMFLOAT3(0.95f, 0.45f, 0.95f),
+        XMFLOAT3(2.5f, -1.65f, 3.0f),
+        noRotation,
+        m_floorTexture,
+        false
+    );
 
-    // Left display cube.
-    XMMATRIX leftDisplayCubeWorld =
-        XMMatrixRotationY(-0.4f) *
-        XMMatrixScaling(0.75f, 0.75f, 0.75f) *
-        XMMatrixTranslation(-2.5f, -1.0f, 3.0f);
+    RenderSceneObject(
+        XMFLOAT3(0.75f, 0.75f, 0.75f),
+        XMFLOAT3(2.5f, -0.75f, 3.0f),
+        XMFLOAT3(0.0f, 0.4f, 0.0f),
+        m_crystalTexture,
+        true
+    );
 
-    RenderCube(leftDisplayCubeWorld, m_crystalTexture, true);
+    // Rear display plinth and crystal.
+    RenderSceneObject(
+        XMFLOAT3(0.85f, 0.35f, 0.85f),
+        XMFLOAT3(0.0f, -1.7f, 5.5f),
+        noRotation,
+        m_floorTexture,
+        false
+    );
 
-    // Right display cube.
-    XMMATRIX rightDisplayCubeWorld =
-        XMMatrixRotationY(0.4f) *
-        XMMatrixScaling(0.75f, 0.75f, 0.75f) *
-        XMMatrixTranslation(2.5f, -1.0f, 3.0f);
+    RenderSceneObject(
+        XMFLOAT3(0.6f, 0.6f, 0.6f),
+        XMFLOAT3(0.0f, -1.0f, 5.5f),
+        XMFLOAT3(0.0f, m_rotation * 0.4f, 0.0f),
+        m_crystalTexture,
+        true
+    );
 
-    RenderCube(rightDisplayCubeWorld, m_crystalTexture, true);
+    // Decorative panels and light-strip style objects.
+    RenderSceneObject(
+        XMFLOAT3(2.4f, 1.1f, 0.08f),
+        XMFLOAT3(0.0f, 0.4f, 6.86f),
+        noRotation,
+        m_crystalTexture,
+        true
+    );
 
-    // Rear display cube.
-    XMMATRIX rearDisplayCubeWorld =
-        XMMatrixRotationY(m_rotation * 0.4f) *
-        XMMatrixScaling(0.6f, 0.6f, 0.6f) *
-        XMMatrixTranslation(0.0f, -1.1f, 5.5f);
+    RenderSceneObject(
+        XMFLOAT3(3.5f, 0.08f, 0.35f),
+        XMFLOAT3(0.0f, 1.9f, 2.0f),
+        noRotation,
+        m_crystalTexture,
+        true
+    );
 
-    RenderCube(rearDisplayCubeWorld, m_crystalTexture, true);
+    RenderSceneObject(
+        XMFLOAT3(0.08f, 0.15f, 3.0f),
+        XMFLOAT3(-4.85f, 1.1f, 2.0f),
+        noRotation,
+        m_crystalTexture,
+        true
+    );
+
+    RenderSceneObject(
+        XMFLOAT3(0.08f, 0.15f, 3.0f),
+        XMFLOAT3(4.85f, 1.1f, 2.0f),
+        noRotation,
+        m_crystalTexture,
+        true
+    );
 }
 
 // Sends one cube object to the GPU, then draws it.
@@ -1009,9 +1136,19 @@ void DXApp::RenderCube(
     // Send the matrix buffer to the vertex shader.
     m_deviceContext->VSSetConstantBuffers(0, 1, &m_matrixBuffer);
 
-    // Prepare basic directional light data.
+    // Prepare directional light data.
+    // L toggles between normal and stronger lighting.
     LightBufferType lightData;
-    lightData.diffuseColour = XMFLOAT4(0.9f, 0.9f, 0.9f, 1.0f);
+
+    if (m_strongLightingEnabled)
+    {
+        lightData.diffuseColour = XMFLOAT4(1.25f, 1.25f, 1.25f, 1.0f);
+    }
+    else
+    {
+        lightData.diffuseColour = XMFLOAT4(0.9f, 0.9f, 0.9f, 1.0f);
+    }
+
     lightData.lightDirection = XMFLOAT3(0.5f, -1.0f, 0.5f);
     lightData.padding = 0.0f;
 

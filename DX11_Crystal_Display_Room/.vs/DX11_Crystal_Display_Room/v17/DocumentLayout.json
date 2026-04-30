@@ -3,14 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\ColourShader.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:ColourShader.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:DXApp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:DXApp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -19,12 +11,20 @@
       "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:DXApp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Shaders\\ColourShader.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:Shaders\\ColourShader.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8FC7C001-0881-4279-9855-A9521FD3B849}|DX11_Crystal_Display_Room.vcxproj|solutionrelative:Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,24 +34,35 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
+              "Title": "ColourShader.hlsl",
+              "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Shaders\\ColourShader.hlsl",
+              "RelativeDocumentMoniker": "Shaders\\ColourShader.hlsl",
+              "ToolTip": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Shaders\\ColourShader.hlsl",
+              "RelativeToolTip": "Shaders\\ColourShader.hlsl",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAgwG4AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2026-04-30T16:54:07.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Camera.cpp",
               "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Camera.cpp",
               "RelativeDocumentMoniker": "Camera.cpp",
               "ToolTip": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Camera.cpp",
               "RelativeToolTip": "Camera.cpp",
-              "ViewState": "AgIAAJwAAAAAAAAAAAAkwLMAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAkwJIAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-30T14:56:39.795Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-30T14:56:39.795Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Camera.h",
               "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\Camera.h",
               "RelativeDocumentMoniker": "Camera.h",
@@ -59,25 +70,11 @@
               "RelativeToolTip": "Camera.h",
               "ViewState": "AgIAAA4AAAAAAAAAAAAkwCIAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-04-30T14:54:53.272Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-30T14:54:53.272Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ColourShader.hlsl",
-              "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\ColourShader.hlsl",
-              "RelativeDocumentMoniker": "ColourShader.hlsl",
-              "ToolTip": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\ColourShader.hlsl",
-              "RelativeToolTip": "ColourShader.hlsl",
-              "ViewState": "AgIAAFYAAAAAAAAAAAAgwGkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
-              "WhenOpened": "2026-04-30T14:35:31.661Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\main.cpp",
               "RelativeDocumentMoniker": "main.cpp",
@@ -85,31 +82,29 @@
               "RelativeToolTip": "main.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-30T14:15:53.545Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-30T14:15:53.545Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "DXApp.cpp",
               "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.cpp",
               "RelativeDocumentMoniker": "DXApp.cpp",
               "ToolTip": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.cpp",
               "RelativeToolTip": "DXApp.cpp",
-              "ViewState": "AgIAAM0EAAAAH6I3gL0swNcEAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-30T14:15:41.426Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-30T14:15:41.426Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "DXApp.h",
               "DocumentMoniker": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.h",
               "RelativeDocumentMoniker": "DXApp.h",
               "ToolTip": "C:\\Users\\Jak\\Desktop\\uni work\\Year 3\\Real time graphics\\Crystal_Room\\DX11_Crystal_Display_Room\\DXApp.h",
               "RelativeToolTip": "DXApp.h",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAkwIMAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAkwJsAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-04-30T14:13:42.632Z",
               "EditorCaption": ""
